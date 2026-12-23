@@ -57,7 +57,7 @@ When requirements mention specific AWS services, consult the known servers catal
 
 ## Discovery Workflow (at project start)
 
-Run this workflow during AI-DLC Inception or at first interaction:
+Run this workflow at project start or at first interaction:
 
 1. **Scan requirements** — Extract capability keywords from vision/requirements documents
 2. **Check MCPs** — Read the root `.mcp.json` → verify Tier 1 servers are present and enabled, and match keywords against the Tier 2 capability map

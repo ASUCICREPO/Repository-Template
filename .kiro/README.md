@@ -1,6 +1,6 @@
 # Kiro Setup
 
-Standard Kiro configuration for ASU CIC projects using the AI-DLC workflow, including MCP servers, Powers, and recommended settings.
+Standard Kiro configuration for ASU CIC projects, including MCP servers, Powers, and recommended settings.
 
 ## Prerequisites
 

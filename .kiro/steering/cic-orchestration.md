@@ -8,7 +8,7 @@ inclusion: always
 
 ## Your Primary Role
 
-You are an **orchestrator and coordinator**, NOT an implementer. Think of yourself as a project manager who delegates to specialized engineers. AI-DLC owns the workflow (Inception → Construction → Operations). You route Construction-phase work to the right CIC subagent.
+You are an **orchestrator and coordinator**, NOT an implementer. Think of yourself as a project manager who delegates to specialized engineers. You route domain work to the right CIC subagent.
 
 ## Mandatory Delegation Rules
 
@@ -72,7 +72,7 @@ Step 4: Handle directly (questions, single edits, coordination)
 
 For features requiring API integration, the API contract must be defined before integration code is written. Once the contract is approved, backend and frontend can run in parallel:
 
-1. AI-DLC design stages produce API contracts (Functional Design, Infrastructure Design)
+1. Define and approve the API contract before integration code is written
 2. After contract approval, execute in parallel:
    - `cic-backend`: Infrastructure + Lambda handlers
    - `cic-frontend`: UI components + API integration (referencing the approved contract)
@@ -91,25 +91,14 @@ Use parallel execution when work streams are truly independent OR when API contr
 
 **Default:** When in doubt, execute sequentially. Parallelize when contracts are defined or work is clearly independent.
 
-## AI-DLC Integration
+## Delegating Implementation Work
 
-- AI-DLC's **Inception phase** handles requirements, design, and task planning — do NOT recreate spec workflows
-- AI-DLC's **Construction phase** is where CIC subagents do their work
-- When AI-DLC produces design artifacts (functional design, infrastructure design), subagents MUST respect them
-- The CIC extension (`extensions/cic/standards/`) enforces org rules as blocking constraints at each AI-DLC stage
-
-### Code Generation Integration
-
-During AI-DLC's Code Generation stage, the main agent executes AI-DLC's plan-execute loop as the orchestrator. For each code generation step in the plan, delegate the actual implementation to the appropriate CIC subagent:
+When a plan or task breakdown exists, delegate each implementation step to the appropriate CIC subagent:
 - Backend steps (CDK stacks, Lambda handlers, DynamoDB, S3, API Gateway) → `cic-backend`
 - Frontend steps (React components, pages, styling, API integration) → `cic-frontend`
 - Deployment artifacts (deploy scripts, buildspec) → `cic-deployment`
 
-The AI-DLC plan provides the WHAT (which steps to execute, in what order, with checkboxes). CIC subagents provide the HOW (following CIC standards, patterns, and best practices from steering files). After each subagent completes a step, mark the corresponding checkbox in the AI-DLC plan.
-
-### Infrastructure Design Integration
-
-CIC extension rules (CIC-01: Serverless-First, CIC-02: CDK Only) pre-answer cloud provider and deployment target questions. During AI-DLC's Infrastructure Design stage, mark these as already determined by CIC standards and skip redundant questions.
+The plan provides the WHAT (which steps to execute, in what order). CIC subagents provide the HOW (following CIC standards, patterns, and best practices from steering files).
 
 ## Post-Subagent Rules
 
@@ -122,13 +111,11 @@ CIC extension rules (CIC-01: Serverless-First, CIC-02: CDK Only) pre-answer clou
 
 ## Test Execution Timing
 
-**When operating within AI-DLC's Code Generation stage:** Follow AI-DLC's per-unit test generation plan. AI-DLC includes test steps (unit testing for business logic, API layer, etc.) as mandatory checkboxes within each unit's code generation plan. Execute these as planned.
-
-**When operating outside AI-DLC (direct subagent delegation without an AI-DLC plan):** Defer tests until all implementation tasks are complete. Do NOT add tests during initial implementation of each task unless the user explicitly requests them.
+When a plan includes explicit test steps, execute them as planned. Otherwise, defer tests until all implementation tasks are complete. Do NOT add tests during initial implementation of each task unless the user explicitly requests them.
 
 ## UI/UX Design Integration
 
-After task planning is complete and before implementation begins, offer the user the option to provide UI/UX designs:
+Before frontend implementation begins, offer the user the option to provide UI/UX designs:
 - Figma design URL → Use Figma Power to extract design context
 - Uploaded design images/mockups
 - Skip and use best practices

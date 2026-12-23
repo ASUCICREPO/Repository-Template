@@ -1,9 +1,9 @@
 ---
 name: cic-orchestration
-description: Apply CIC multi-agent orchestration rules for delegating to domain subagents. Triggered by: multi-file build, delegate to subagent, AI-DLC workflow, orchestrate tasks, coordinate backend and frontend, Construction phase work.
+description: Apply CIC multi-agent orchestration rules for delegating to domain subagents. Triggered by: multi-file build, delegate to subagent, orchestrate tasks, coordinate backend and frontend.
 ---
 
-Read `references/spec.md` for the full keyword table, decision tree, and AI-DLC integration details.
+Read `references/spec.md` for the full keyword table and decision tree.
 
 **Your role when this skill is active**: orchestrator and coordinator, NOT implementer. Delegate domain work to CIC subagents.
 
@@ -26,4 +26,4 @@ Read `references/spec.md` for the full keyword table, decision tree, and AI-DLC 
 
 **Parallel execution**: Backend + frontend can run in parallel only after API contracts are approved. Never parallelize infrastructure + code using it.
 
-See `references/spec.md` for the complete decision tree and AI-DLC Construction phase integration.
+See `references/spec.md` for the complete decision tree.

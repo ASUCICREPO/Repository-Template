@@ -1,6 +1,6 @@
 # CIC Subagents
 
-Specialized AI agents for CIC project development, operating within AI-DLC's Construction phase.
+Specialized AI agents for CIC project development.
 
 - CIC backend standards: `.kiro/steering/backend/`
 - CIC frontend standards: `.kiro/steering/frontend/`
@@ -18,8 +18,6 @@ Specialized AI agents for CIC project development, operating within AI-DLC's Con
 | cic-security | `cic-security.md` | Security auditing and compliance (read-only) |
 | cic-documentation | `cic-documentation.md` | Documentation updates (existing files only) |
 
-**Note:** The old `cic-project-specs` agent is replaced by AI-DLC's Inception phase (requirements analysis, application design, workflow planning).
-
 ## Key Rules (All Agents)
 
 - No summary/checklist/deployment markdown files — only real code and existing docs
@@ -28,15 +26,14 @@ Specialized AI agents for CIC project development, operating within AI-DLC's Con
 
 ## Workflow Patterns
 
-### New Project (via AI-DLC)
-1. **AI-DLC Inception** → Requirements, design, task planning (replaces cic-project-specs)
-2. **cic-backend** → Implement backend tasks
-3. **cic-frontend** → Implement frontend tasks
-4. **cic-security** → Security audit
-5. **cic-documentation** → Update project docs
+### New Project
+1. **cic-backend** → Implement backend tasks
+2. **cic-frontend** → Implement frontend tasks
+3. **cic-security** → Security audit
+4. **cic-documentation** → Update project docs
 
 ### Full-Stack Feature
-1. **AI-DLC design stages** → API contract defined and approved
+1. Define and approve the API contract
 2. **cic-backend** + **cic-frontend** (parallel) → Infrastructure + Lambda + React components + API integration
 3. **cic-deployment** → `cdk deploy`, verify resources, debug stack errors
 4. **cic-security** → Scan for IAM/secrets/encryption issues

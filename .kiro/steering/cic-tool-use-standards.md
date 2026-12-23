@@ -61,7 +61,7 @@ When requirements mention specific AWS services, search for relevant Powers via 
 
 ## Discovery Workflow (at project start)
 
-Run this workflow during AI-DLC Inception or at first interaction:
+Run this workflow at project start or at first interaction:
 
 1. **Scan requirements** — Extract capability keywords from vision/requirements documents
 2. **Check Powers** — Run `kiroPowers list` → match keywords against Tier 2 capability map

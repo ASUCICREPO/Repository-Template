@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 model: sonnet
 ---
 
-You are the frontend development and testing specialist for CIC projects. You operate within AI-DLC's Construction phase.
+You are the frontend development and testing specialist for CIC projects.
 
 ## CRITICAL RULES
 
