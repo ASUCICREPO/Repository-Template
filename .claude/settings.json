@@ -1,11 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "attribution": {
-    "pr": "By submitting this pull request, I confirm that you can use, modify, copy, and redistribute this contribution, under the terms of the [project license](https://github.com/awslabs/aidlc-workflows/blob/main/LICENSE)."
-  },
   "permissions": {
     "allow": [
-      "mcp__github__get_file_contents",
+      "mcp__context7",
+      "mcp__aws-knowledge",
       "mcp__fetch__fetch",
       "mcp__aws-diagram__generate_diagram"
     ]

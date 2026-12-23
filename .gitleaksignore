@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Fingerprints for confirmed false positives from a gitleaks secret scan.
+#
+# Keep this file empty until a real false positive appears. Prefer fixing the finding
+# (remove the secret, use a placeholder, or move it to Secrets Manager / SSM) over
+# ignoring it. Only add a line here when you have verified the match is NOT a credential.
+#
+# Format (one per line): <commit-sha>:<file-path>:<rule-id>:<line-number>
+# Example:
+# 4a7b92d...:frontend/app/example.tsx:generic-api-key:149

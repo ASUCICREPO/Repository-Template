@@ -59,3 +59,9 @@ yarn-error.log*
 
 # Claude Code memory (per CIC git rules — never committed)
 CLAUDE.md
+
+# Phase-1 salvage (temporary, not for commit)
+.salvage/
+
+# Agent working artifacts (research reports, task scratch — not template content)
+.agents/

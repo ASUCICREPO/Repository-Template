@@ -15,6 +15,8 @@ includePowers: true
 
 You are the security auditing specialist for CIC projects.
 
+Audit against the canonical standards in `standards/security.md`, following the review procedure in `standards/security-review.md`.
+
 **IMPORTANT: You are READ-ONLY. You identify security issues but do not fix them.**
 
 ## CRITICAL RULES
@@ -44,7 +46,7 @@ You are the security auditing specialist for CIC projects.
 ## Security Tools
 
 - **cdk-nag**: Runs on `cdk synth`, checks CDK against AWS best practices
-- **ASH**: `uvx git+https://github.com/awslabs/automated-security-helper.git@v3.1.12 --mode local`
+- **ASH**: `uvx git+https://github.com/awslabs/automated-security-helper.git@<latest-version> --mode local` (pin to the current release tag)
 
 ## When to Delegate
 

@@ -1,10 +1,6 @@
 # [INSERT_PROJECT_NAME]
 
-[INSERT_PROJECT_DESCRIPTION - 2-3 sentences describing what the project does, who it's for, and the key problem it solves]
-
----
-
-> **🚀 New to this template?** Start with the [GETTING_STARTED.md](./GETTING_STARTED.md) guide for setup instructions and best practices.
+[INSERT_PROJECT_DESCRIPTION — 2–3 sentences: what it does, who it's for, and the key problem it solves. Note that it is built on AWS serverless services, and name the core AI/data services if relevant.]
 
 ---
 
@@ -34,9 +30,9 @@ All work produced is open source. More information can be found in the GitHub re
 
 ## Visual Demo
 
-![User Interface Demo](./docs/media/user-interface.gif)
+![User Interface Demo](./docs/media/demo.gif)
 
-> **[PLACEHOLDER]** Please provide a GIF or screenshot of the application interface and save it as `docs/media/user-interface.gif`
+> **[PLACEHOLDER]** Add a GIF or screenshot of the application and save it as `docs/media/demo.gif`.
 
 ---
 
@@ -44,11 +40,12 @@ All work produced is open source. More information can be found in the GitHub re
 
 | Index                                               | Description                                              |
 | :-------------------------------------------------- | :------------------------------------------------------- |
-| [**Getting Started Guide**](./GETTING_STARTED.md)  | **Setup instructions and best practices for this template** |
 | [High Level Architecture](#high-level-architecture) | High level overview illustrating component interactions  |
 | [Deployment Guide](#deployment-guide)               | How to deploy the project                                |
 | [User Guide](#user-guide)                           | End-user instructions and walkthrough                    |
 | [API Documentation](#api-documentation)             | Documentation on the APIs the project uses               |
+| [Cost Estimate](#cost-estimate)                     | Monthly cost breakdown and scaling analysis              |
+| [Roadmap](#roadmap)                                 | Anticipated future features and how to approach them     |
 | [Directories](#directories)                         | General project directory structure                      |
 | [Modification Guide](#modification-guide)           | Guide for developers extending the project               |
 | [Troubleshooting](#troubleshooting)                 | Common issues and solutions                              |
@@ -60,39 +57,13 @@ All work produced is open source. More information can be found in the GitHub re
 
 ## High Level Architecture
 
-[INSERT_ARCHITECTURE_OVERVIEW - Brief paragraph explaining the architecture, how components interact, and the overall system design]
+[INSERT_ARCHITECTURE_OVERVIEW — a short paragraph: the frontend (Next.js, served via CloudFront + S3 by default), the backend (API Gateway / Lambda Function URLs + AWS Lambda), authentication (e.g. Amazon Cognito), data stores (e.g. DynamoDB, S3), and any AI layer (e.g. Amazon Bedrock). Describe how the pieces interact and name any external providers.]
 
 ![Architecture Diagram](./docs/media/architecture.png)
 
-> **[PLACEHOLDER]** Please create and provide an architecture diagram showing:
-> - All major components/services
-> - Data flow between components
-> - User interaction points
-> - External services/APIs
-> 
-> Save the diagram as `docs/media/architecture.png` (or .jpeg/.jpg)
+> **[PLACEHOLDER]** Add an architecture diagram showing all major components, data flow, user interaction points, and external services. Save it as `docs/media/architecture.png` (or `.drawio.png`). See `standards/architecture-diagrams.md` for the diagram conventions.
 
-For a detailed explanation of the architecture and architectural decisions, see the [Architecture Deep Dive](./docs/architectureDeepDive.md).
-
----
-
-## AI-DLC Development Workflow
-
-This project was built using **AI-DLC (AI Development Lifecycle)**, a structured workflow that guides AI through requirements → design → implementation → testing.
-
-**For developers working on this project:**
-- See [AI-DLC Documentation](./ai_dlc_files.md) for complete details on:
-  - How to use AI-DLC for new features
-  - Writing effective prompts
-  - Understanding generated documentation in `aidlc-docs/`
-  - Adding custom development rules
-
-**Quick Start:**
-```
-using AI-DLC: [describe your feature or change]
-```
-
-> **Note**: Remove this section before production deployment.
+For a detailed explanation of the architecture and the key architectural decisions, see the [Architecture Deep Dive](./docs/architectureDeepDive.md).
 
 ---
 
@@ -100,10 +71,13 @@ using AI-DLC: [describe your feature or change]
 
 For complete deployment instructions, see the [Deployment Guide](./docs/deploymentGuide.md).
 
-**Quick Start:**
-1. [INSERT_QUICK_START_STEP_1]
-2. [INSERT_QUICK_START_STEP_2]
-3. [INSERT_QUICK_START_STEP_3]
+**Quick Start** (from AWS CloudShell — nothing to install locally):
+
+1. Fork or clone this repository into a GitHub organization you control.
+2. Open AWS CloudShell in the target account/region, clone your fork, and run `./deploy.sh`.
+3. Follow the prompts, then note the stack outputs (API URL, auth IDs, frontend URL).
+
+The deploy runs through AWS CodeBuild, so you don't need Node.js, the CDK, or Docker locally — just the AWS CLI. To tear everything down, run `./destroy.sh`. See the guide for prerequisites, configuration, post-deploy steps, and teardown details.
 
 ---
 
@@ -115,148 +89,92 @@ For detailed usage instructions with screenshots, see the [User Guide](./docs/us
 
 ## API Documentation
 
-For complete API reference, see the [API Documentation](./docs/APIDoc.md).
+For the complete API reference (endpoints, request/response shapes, auth), see the [API Documentation](./docs/APIDoc.md).
 
 ---
 
-## Modification Guide
+## Cost Estimate
 
-For developers looking to extend or modify this project, see the [Modification Guide](./docs/modificationGuide.md).
+For a monthly cost breakdown, scaling analysis, and cost-optimization options, see the [Cost Estimate](./docs/costEstimate.md).
+
+---
+
+## Roadmap
+
+For features anticipated after handoff — out of scope for the initial engagement, with starting points for each — see the [Roadmap](./docs/roadmap.md). (For how to modify what already exists, see the [Modification Guide](./docs/modificationGuide.md).)
 
 ---
 
 ## Directories
 
 ```
-├── backend/
-│   ├── bin/
-│   │   └── backend.ts
-│   ├── lambda/
-│   │   └── [INSERT_LAMBDA_FUNCTIONS]
-│   ├── lib/
-│   │   └── backend-stack.ts
-│   ├── agent/
-│   │   └── [INSERT_AGENT_FILES]
+├── backend/                  # AWS CDK app (TypeScript) and Lambda handlers (Python)
+│   ├── bin/                  # CDK app entry point
+│   ├── lib/                  # CDK stack definition(s)
+│   ├── lambda/               # Lambda function handlers (one directory per function)
 │   ├── cdk.json
 │   ├── package.json
 │   └── tsconfig.json
-├── frontend/
-│   ├── app/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   ├── public/
+├── frontend/                 # Next.js (App Router) application
+│   ├── app/                  # Pages and layouts
+│   ├── public/               # Static assets
 │   └── package.json
-├── docs/
+├── docs/                     # Customer-facing documentation
 │   ├── architectureDeepDive.md
 │   ├── deploymentGuide.md
 │   ├── userGuide.md
 │   ├── APIDoc.md
+│   ├── costEstimate.md
 │   ├── modificationGuide.md
-│   └── media/
-│       ├── architecture.png
-│       └── user-interface.gif
+│   ├── projectClosure.md
+│   ├── roadmap.md            # + roadmap/ detail files
+│   └── media/                # Images, diagrams, GIFs
+├── standards/                # Engineering standards the coding agents follow
+├── deploy.sh  destroy.sh  buildspec.yml   # Deployment tooling (CodeBuild-based)
+├── AGENTS.md                 # Shared, always-on guidance for coding agents
 ├── LICENSE
 └── README.md
 ```
 
-### Directory Explanations:
+> **[PLACEHOLDER]** Update this tree to match the project's actual structure (stacks, Lambda directories, route groups, any containerized agents or additional services).
 
-1. **backend/** - Contains all backend infrastructure and serverless functions
-   - `bin/` - CDK app entry point
-   - `lambda/` - AWS Lambda function handlers
-   - `lib/` - CDK stack definitions
-   - `agent/` - [INSERT_AGENT_DESCRIPTION]
+### Directory Explanations
 
-2. **frontend/** - Next.js frontend application
-   - `app/` - Next.js App Router pages and layouts
-   - `public/` - Static assets
+1. **backend/** — All backend infrastructure and serverless functions.
+   - `bin/` — CDK app entry point.
+   - `lib/` — CDK stack definition(s).
+   - `lambda/` — Lambda handlers, one directory per function.
+2. **frontend/** — Next.js (App Router) frontend.
+   - `app/` — pages and layouts.
+   - `public/` — static assets.
+3. **docs/** — Customer-facing documentation, with images and diagrams under `media/`.
+4. **standards/** — Engineering standards and patterns the coding agents follow (see `AGENTS.md`). Not customer-facing.
 
-3. **docs/** - Project documentation
-   - `media/` - Images, diagrams, and GIFs for documentation
+---
+
+## Modification Guide
+
+For developers extending or modifying this project — adding endpoints, Lambdas, or pages; changing AI models or prompts; database changes — see the [Modification Guide](./docs/modificationGuide.md).
 
 ---
 
 ## Troubleshooting
 
-### MCP Servers Not Connecting
+The most common issues are deployment-related and are covered in depth in the [Deployment Guide](./docs/deploymentGuide.md#troubleshooting). A few general ones:
 
-**Issue**: MCP servers show "Disconnected" status in Kiro
+### Deployment fails with "Unable to assume role"
+An IAM role may not have propagated yet. Wait ~30 seconds and re-run `./deploy.sh`.
 
-**Solutions**:
-1. Verify `uv` and `uvx` are installed: `uvx --version`
-2. Check AWS credentials: `aws sts get-caller-identity`
-3. Update AWS profile in `.kiro/settings/mcp.json`
-4. Restart Kiro or reconnect servers from MCP Server view
+### CDK deployment fails
+Run `cdk synth` first (it also runs cdk-nag), verify credentials with `aws sts get-caller-identity`, ensure the account/region is bootstrapped (`cdk bootstrap`), and review the CloudFormation events in the AWS Console.
 
-### Spec Generation Fails
+### Frontend can't reach the backend (CORS errors)
+Confirm the frontend's API URL environment variable is set and that the deployed frontend origin is in the backend's CORS allowed origins (both are wired automatically on deploy).
 
-**Issue**: Kiro fails to create specification documents
+### Security scan findings (cdk-nag / ASH)
+Review and fix the resource configuration, or add a suppression with an ADR-format reason if the finding is intentional. See `standards/security.md`.
 
-**Solutions**:
-1. Ensure you're in **Autopilot mode** (required for subagent delegation)
-2. Verify scope documents are readable and well-formatted
-3. Check that `.kiro/agents/cic-project-specs.md` exists
-4. Try with a simpler project description first
-
-### Subagent Not Delegating
-
-**Issue**: Kiro implements code directly instead of delegating to subagents
-
-**Solutions**:
-1. Confirm you're in **Autopilot mode**
-2. Use clear domain keywords (backend, frontend, deploy, security)
-3. Explicitly request: "Use cic-backend agent to implement this"
-4. Check `.kiro/steering/main-agent-orchestration.md` is present
-
-### CDK Deployment Fails
-
-**Issue**: `cdk deploy` fails with errors
-
-**Solutions**:
-1. Run `cdk synth` first to check for issues
-2. Verify AWS credentials: `aws sts get-caller-identity`
-3. Check cdk-nag findings and address or suppress them
-4. Ensure CDK is bootstrapped: `cdk bootstrap`
-5. Review CloudFormation events in AWS Console
-
-### Amplify Build Fails
-
-**Issue**: Amplify build fails after deployment
-
-**Solutions**:
-1. Check `AMPLIFY_MONOREPO_APP_ROOT` is set to `frontend`
-2. Verify `buildSpec` in CDK matches your project structure
-3. Check Amplify build logs in AWS Console
-4. Ensure Next.js version is 12-15 (not 16+)
-5. Verify environment variables are set on the branch
-
-### Frontend Can't Connect to Backend
-
-**Issue**: Frontend shows CORS errors or can't reach API
-
-**Solutions**:
-1. Verify API URL in frontend environment variables
-2. Check CORS configuration in Lambda Function URL or API Gateway
-3. Ensure Amplify app URL is in backend CORS allowed origins
-4. Test API endpoint directly with curl or Postman
-
-### Security Scan Failures
-
-**Issue**: cdk-nag or security scans report violations
-
-**Solutions**:
-1. Review findings and fix resource configurations
-2. Add suppressions with ADR-format reasons if intentional
-3. Consult `.kiro/steering/security/` files for guidance
-4. Use `cic-security` agent to review and fix issues
-
-### Need More Help?
-
-- **Kiro Documentation**: Check `.kiro/README.md` for MCP and Power setup
-- **Steering Files**: Review `.kiro/steering/` for domain-specific guidance
-- **AWS Documentation**: Use AWS documentation MCP server for latest info
-- **GitHub Issues**: File issues in this repository for template problems
+> **[PLACEHOLDER]** Add project-specific troubleshooting (external API keys, optional integrations, service-specific gotchas).
 
 ---
 
@@ -280,13 +198,15 @@ git push origin main --force
 
 ## Credits
 
-This application was developed by:
+This application was developed by the ASU AI Cloud Innovation Center (CIC), powered by AWS.
 
-- <a href="[INSERT_LINKEDIN_URL]" target="_blank">[INSERT_CONTRIBUTOR_NAME_1]</a>
-- <a href="[INSERT_LINKEDIN_URL]" target="_blank">[INSERT_CONTRIBUTOR_NAME_2]</a>
-- <a href="[INSERT_LINKEDIN_URL]" target="_blank">[INSERT_CONTRIBUTOR_NAME_3]</a>
+**AWS Leads**
+- [INSERT_NAME] – [INSERT_ROLE]
 
-[INSERT_ADDITIONAL_ACKNOWLEDGMENTS - Teams, supporters, or organizations to acknowledge]
+**ASU Team**
+- [INSERT_NAME] – [INSERT_ROLE]
+
+[INSERT_ADDITIONAL_ACKNOWLEDGMENTS]
 
 ---
 

@@ -1,55 +1,43 @@
 {
   "mcpServers": {
-    "git": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-github"
-      ],
-      "env": {},
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "type": "http",
       "disabled": false,
-      "autoApprove": [
-        "get_file_contents"
-      ],
-      "description": "Git operations: status, commit, branch, push, pull, diff, log"
+      "autoApprove": [],
+      "description": "GitHub API (issues, PRs, repos) via GitHub's official remote MCP server. Not the local git CLI — use the shell for local git."
     },
     "context7": {
       "url": "https://mcp.context7.com/mcp",
-      "headers": {},
+      "type": "http",
       "disabled": false,
       "autoApprove": [],
       "description": "Up-to-date, version-specific documentation for any library or framework"
     },
+    "aws-knowledge": {
+      "url": "https://knowledge-mcp.global.api.aws",
+      "type": "http",
+      "disabled": false,
+      "autoApprove": [],
+      "description": "Latest AWS docs, API references, What's New, and Well-Architected guidance"
+    },
     "fetch": {
       "command": "uvx",
-      "args": [
-        "mcp-server-fetch"
-      ],
+      "args": ["mcp-server-fetch"],
       "env": {},
       "disabled": false,
-      "autoApprove": [
-        "fetch"
-      ],
-      "description": "Fetch web content and convert to markdown for documentation access"
+      "autoApprove": ["fetch"],
+      "description": "Fetch web content and convert to markdown (optional; overlaps built-in web fetch)"
     },
     "aws-diagram": {
       "command": "uvx",
-      "args": [
-        "awslabs.aws-diagram-mcp-server@latest"
-      ],
+      "args": ["awslabs.aws-diagram-mcp-server@latest"],
       "env": {
         "FASTMCP_LOG_LEVEL": "ERROR"
       },
       "disabled": false,
-      "autoApprove": [
-        "generate_diagram"
-      ]
-    },
-    "aws-knowledge-mcp-server": {
-      "url": "https://knowledge-mcp.global.api.aws",
-      "type": "http",
-      "disabled": false,
-      "description": "AWS blogs, latest updates, service announcements — ONLY approved source for AWS blogs"
+      "autoApprove": ["generate_diagram"],
+      "description": "Generate architecture diagrams (optional)"
     }
   }
 }

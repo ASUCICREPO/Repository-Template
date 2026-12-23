@@ -28,8 +28,7 @@ This document provides guidance on how to modify and extend [INSERT_PROJECT_NAME
 ├── backend/
 │   ├── bin/backend.ts         # CDK app entry point
 │   ├── lib/backend-stack.ts   # Infrastructure definitions
-│   ├── lambda/                # Lambda function handlers
-│   └── agent/                 # Agent configurations
+│   └── lambda/                # Lambda function handlers (Python, one directory per function)
 ├── frontend/
 │   ├── app/                   # Next.js pages and components
 │   └── public/                # Static assets
@@ -66,22 +65,30 @@ This document provides guidance on how to modify and extend [INSERT_PROJECT_NAME
 
 ### Adding New Lambda Functions
 
-**Location**: `backend/lambda/`
+**Location**: `backend/lambda/<function-name>/` (kebab-case directory, one per function)
 
-1. Create a new file in the `lambda/` directory
-2. Implement your handler function
-3. Add the Lambda to the CDK stack in `backend/lib/backend-stack.ts`
+1. Create a new directory under `backend/lambda/` for the function
+2. Implement the handler (Python, snake_case files, entry point `lambda_handler(event, context)`)
+3. Define the Lambda in the CDK stack in `backend/lib/backend-stack.ts`, with its own narrowly-scoped IAM role
+
+Give each function a single responsibility and the least privilege it needs — see `standards/backend.md`.
 
 **Example**:
-```typescript
-// backend/lambda/newFunction.ts
-export const handler = async (event: any) => {
-  // Your logic here
-  return {
-    statusCode: 200,
-    body: JSON.stringify({ message: 'Success' })
-  };
-};
+```python
+# backend/lambda/example-function/handler.py
+import json
+import logging
+
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+
+def lambda_handler(event, context):
+    # Your logic here
+    return {
+        "statusCode": 200,
+        "body": json.dumps({"message": "Success"}),
+    }
 ```
 
 ### Modifying the CDK Stack

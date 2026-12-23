@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# CodeBuild spec for the one-shot deploy (see deploy.sh).
+#
+# deploy.sh zips this checkout, uploads it to the deploy bucket, and starts the CodeBuild
+# project with this buildspec at the zip root. Deploy parameters arrive as the project's
+# environment variables (set by deploy.sh).
+#
+# Keep this file to "install toolchain + call one script": the real steps live in a single
+# script (e.g. backend/scripts/deploy_steps.sh) that `deploy.sh --local` runs with the same
+# environment, so the CodeBuild path and the local path cannot drift.
+#
+# Image: aws/codebuild/amazonlinux-x86_64-standard:5.0 (Node 22 + Python 3.13 available).
+# Pin runtime versions to the project's actual defaults (CDK/TypeScript + Python Lambda).
+version: 0.2
+
+env:
+  shell: bash
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+      python: 3.13
+    commands:
+      - node --version && npm --version && python3 --version && aws --version
+      # [INSERT] install any deploy-time dependencies with pinned versions, e.g.:
+      # - python3 -m pip install --quiet --root-user-action=ignore -r backend/scripts/requirements-dev.txt
+  build:
+    commands:
+      # [INSERT] run the single deploy-steps script (the same one deploy.sh --local runs):
+      # - chmod +x backend/scripts/deploy_steps.sh
+      # - bash backend/scripts/deploy_steps.sh
+      - echo "[INSERT] wire backend/scripts/deploy_steps.sh (cdk bootstrap, cdk deploy, post-deploy)"
+  post_build:
+    commands:
+      - echo "build exit status $CODEBUILD_BUILD_SUCCEEDING (1 = success)"
