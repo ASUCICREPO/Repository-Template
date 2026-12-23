@@ -48,10 +48,9 @@ The following describes the step-by-step flow of how the system processes reques
 - **Amazon API Gateway**: [INSERT_API_GATEWAY_DESCRIPTION - e.g., "Acts as the front door for all API requests"]
   - [INSERT_API_GATEWAY_DETAILS]
 
-- **AWS Lambda**: Serverless compute for backend logic
-  - **[INSERT_LAMBDA_FUNCTION_1_NAME]**: [INSERT_LAMBDA_FUNCTION_1_DESCRIPTION]
-  - **[INSERT_LAMBDA_FUNCTION_2_NAME]**: [INSERT_LAMBDA_FUNCTION_2_DESCRIPTION]
-  - **[INSERT_LAMBDA_FUNCTION_3_NAME]**: [INSERT_LAMBDA_FUNCTION_3_DESCRIPTION]
+- **AWS Lambda**: Serverless compute for backend logic (Python handlers). One entry per function, each with a single responsibility and its own narrowly-scoped IAM role:
+  - **[INSERT_LAMBDA_FUNCTION_NAME]**: [INSERT_LAMBDA_FUNCTION_DESCRIPTION — what it does and why it is a separate function]
+  - [INSERT_ADDITIONAL_LAMBDA_FUNCTIONS — add or remove entries to match the project]
 
 ### AI/ML Services
 - **Amazon Bedrock**: [INSERT_BEDROCK_DESCRIPTION - e.g., "Foundation model service for AI capabilities"]
@@ -128,7 +127,7 @@ backend/
 
 This section documents key architectural decisions made during the project's development. Each decision includes the context, alternatives considered, and rationale for the chosen approach.
 
-> **Note**: Use the [ADR Template](./ADR_TEMPLATE.md) when adding new decisions.
+> **Note**: Copy the decision block below for each new decision. Record any deviation from the template defaults (CDK/TypeScript, Python Lambda, serverless-first, Next.js, CloudFront + S3) here as an ADR.
 
 ### Decision 1: [INSERT_DECISION_TITLE]
 
