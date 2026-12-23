@@ -2,11 +2,11 @@
 
 Specialized AI agents for CIC project development.
 
-- CIC backend standards: `.kiro/steering/backend/`
-- CIC frontend standards: `.kiro/steering/frontend/`
-- CIC security standards: `.kiro/steering/security/`
-- Orchestration rules: `.kiro/steering/cic-orchestration.md`
-- Tool discovery: `.kiro/steering/cic-tool-use-standards.md`
+Engineering standards are single-sourced in the root `standards/` directory; the `.kiro/steering/` files are thin pointers to them, and the root `AGENTS.md` holds the always-on defaults.
+
+- Backend / frontend / security standards: `standards/backend.md`, `standards/frontend.md`, `standards/security.md`
+- Kiro orchestration (delegation mechanics): `.kiro/steering/cic-orchestration.md`
+- Kiro tool/Powers notes: `.kiro/steering/cic-tool-use-standards.md`
 
 ## Agents
 
