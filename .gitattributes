@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Normalize line endings. Shell scripts, the buildspec, and the CLI stub MUST stay LF —
+# Git Bash and CodeBuild cannot run CRLF shell scripts. Everything else is normalized to
+# LF in the repo and checked out per the developer's core.autocrlf setting.
+* text=auto eol=lf
+*.sh text eol=lf
+buildspec.yml text eol=lf
+
+# Treat common binary assets as binary (no EOL conversion, no diffs).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff2 binary
+*.pdf binary
