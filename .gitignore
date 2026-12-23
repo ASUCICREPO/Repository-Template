@@ -62,3 +62,6 @@ CLAUDE.md
 
 # Phase-1 salvage (temporary, not for commit)
 .salvage/
+
+# Agent working artifacts (research reports, task scratch — not template content)
+.agents/
