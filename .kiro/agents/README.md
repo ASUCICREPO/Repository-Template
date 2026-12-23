@@ -17,6 +17,8 @@ Engineering standards are single-sourced in the root `standards/` directory; the
 | cic-deployment | `cic-deployment.md` | Deployment verification, debugging, AWS resource querying |
 | cic-security | `cic-security.md` | Security auditing and compliance (read-only) |
 | cic-documentation | `cic-documentation.md` | Documentation updates (existing files only) |
+| cic-code-reviewer | `cic-code-reviewer.md` | Code-correctness review (read-only) |
+| cic-doc-reviewer | `cic-doc-reviewer.md` | Documentation + handoff-readiness review (read-only) |
 
 ## Key Rules (All Agents)
 
@@ -49,3 +51,9 @@ Engineering standards are single-sourced in the root `standards/` directory; the
 1. **cic-security** → cdk-nag + ASH scans, report findings
 2. **cic-backend** → Apply remediations
 3. **cic-security** → Re-scan to verify
+
+### Full Review (pre-handoff)
+The three review subagents are read-only and independent — run them in parallel, then act on the reports in `.agents/reviews/`:
+1. **cic-code-reviewer** → `standards/code-review.md`
+2. **cic-security** → `standards/security-review.md`
+3. **cic-doc-reviewer** → `standards/doc-review.md` (best last — checks docs against the reviewed code)

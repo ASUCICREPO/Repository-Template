@@ -50,4 +50,10 @@ If your environment provides specialized subagents (e.g. Kiro and Claude Code su
 
 ## Verification standards
 
-Code correctness and security are checked against documented, agent-agnostic procedures in [`standards/code-review.md`](./standards/code-review.md) and [`standards/security-review.md`](./standards/security-review.md). Follow them however a review is requested, regardless of which agent or mechanism triggers it.
+A repository made from this template is reviewed against three documented, agent-agnostic procedures. Follow them however a review is requested, regardless of which agent or mechanism triggers it:
+
+- **Code correctness** — [`standards/code-review.md`](./standards/code-review.md)
+- **Security** — [`standards/security-review.md`](./standards/security-review.md)
+- **Documentation & handoff readiness** — [`standards/doc-review.md`](./standards/doc-review.md) (run last)
+
+The three are independent and may run in parallel. Each runs its deterministic tooling first, then an agent-judgment pass, and writes a severity-ranked Markdown report to the untracked `.agents/reviews/` directory (`<review>-YYYY-MM-DD.md`), ending with an invitation for the reviewer to investigate specific findings interactively. `.agents/` is gitignored by design, so reports are not committed — point the reviewer to the report path.

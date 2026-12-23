@@ -51,6 +51,12 @@ The MCP catalog is maintained once and mirrored into each agent's native file (`
 
 Deployment follows the CIC "deploy from CloudShell via CodeBuild" pattern so operators need only the AWS CLI locally: `./deploy.sh` provisions a CodeBuild project in the target account and builds there; `./destroy.sh` tears down (keeping RETAINed user data unless `--purge-data`). Both are templates with `[INSERT]` points — wire them to the project's actual stacks and deploy steps. See the project's `docs/deploymentGuide.md`.
 
+## Reviews
+
+Three review procedures live in `standards/` — [`code-review.md`](./standards/code-review.md), [`security-review.md`](./standards/security-review.md), and [`doc-review.md`](./standards/doc-review.md) (run last). Trigger one by asking your agent for a review (e.g. "run a security review"); each agent has its own entry point (Kiro: `cic-code-reviewer` / `cic-security` / `cic-doc-reviewer` subagents; Claude: `/cic-code-review`, `/cic-security-check`, `/cic-doc-review`; Codex: follows the Verification section in `AGENTS.md`). They're read-only and independent, so they can run in parallel.
+
+**Reports land in `.agents/reviews/`**, which is **gitignored** — reports are deliberately not committed (reviews run near handoff; committing them risks surfacing them to the customer). They won't show in `git status`, so check `.agents/reviews/` directly after a review and hand the reports to the repo owner manually.
+
 ## Starting a new project from this template
 
 1. Clone the template; optionally strip history (see the root README's "Removing Commit History").
