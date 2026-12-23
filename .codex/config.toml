@@ -1,0 +1,26 @@
+# Codex MCP configuration for the CIC template.
+#
+# Mirrors the canonical catalog (see standards/tool-use.md). Codex TOML does
+# NOT expand ${VAR}: pass any secret by env-var NAME via env_vars (stdio) or
+# bearer_token_env_var / env_http_headers (http) — never inline a "${VAR}".
+# The baseline servers below need no secrets (public HTTP endpoints or local
+# uvx). The GitHub remote server authenticates at the host level (OAuth/PAT).
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.aws-knowledge]
+url = "https://knowledge-mcp.global.api.aws"
+
+# Optional baseline (overlaps Codex's built-in web fetch):
+[mcp_servers.fetch]
+command = "uvx"
+args = ["mcp-server-fetch"]
+
+[mcp_servers.aws-diagram]
+command = "uvx"
+args = ["awslabs.aws-diagram-mcp-server@latest"]
+env = { FASTMCP_LOG_LEVEL = "ERROR" }
