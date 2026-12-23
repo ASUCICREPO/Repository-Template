@@ -12,6 +12,15 @@ inclusion: always
 2. **Discover before you build** — At project start, scan requirements for capability keywords and ensure the right tools are installed.
 3. **Check tools BEFORE writing code** — External tools are design tools, not debugging tools.
 
+## Stay Current — Treat Training Data as Potentially Stale
+
+The AWS and web ecosystem moves faster than any model's training data. Assume what you "know" about services, versions, limits, and best practices may be out of date, and verify before you rely on it.
+
+- **Verify before selecting or implementing any service.** Confirm current capabilities, quotas, supported runtimes/versions, and pricing shape via `aws-knowledge-mcp-server` (AWS services, blogs, announcements) and Context7 (library/framework APIs) — not from memory.
+- **Explore beyond the familiar.** Do not default to the services or patterns that happen to be common in your training data or in this template's history. When a newer, less familiar, or non-obvious service fits the project better, propose it — and verify it against current docs.
+- **Reconcile with the user's understanding.** The user's picture of the available options may also be dated. When research turns up something that changes the recommended approach, surface it rather than silently following the original assumption.
+- **Capture the "why" when it's non-obvious.** If a current-docs finding drives a design choice (a newer service, a version constraint, a deprecation), note it briefly as an ADR so the decision is traceable.
+
 ## Tiered Tool Strategy
 
 ### Tier 1: Mandatory Baseline (always available)

@@ -44,7 +44,7 @@ You are the security auditing specialist for CIC projects.
 ## Security Tools
 
 - **cdk-nag**: Runs on `cdk synth`, checks CDK against AWS best practices
-- **ASH**: `uvx git+https://github.com/awslabs/automated-security-helper.git@v3.1.12 --mode local`
+- **ASH**: `uvx git+https://github.com/awslabs/automated-security-helper.git@<latest-version> --mode local` (pin to the current release tag)
 
 ## When to Delegate
 

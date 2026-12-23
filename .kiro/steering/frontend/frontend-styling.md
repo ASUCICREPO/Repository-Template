@@ -15,11 +15,11 @@ Tailwind CSS configuration, typography, and responsive design patterns for CIC f
 
 ## Component Patterns
 
-**Chat interfaces**: Separate user/assistant messages, markdown rendering with `react-markdown`, avatars, timestamps, citations.
-
 **Forms**: Controlled components, validation before submission, loading states, error display, success feedback.
 
 **Responsive design**: Mobile-first, breakpoints (480px, 600px, 768px, 1024px), drawer/sidebar for mobile, touch-friendly buttons (min 44x44px).
+
+**Chat interfaces** (when applicable): Separate user/assistant messages, markdown rendering with `react-markdown`, avatars, timestamps, citations.
 
 ## Performance & Testing
 

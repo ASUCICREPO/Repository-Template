@@ -1,11 +1,10 @@
 ---
-inclusion: fileMatch
-fileMatchPattern: "frontend/**/*"
+inclusion: manual
 ---
 
 # Backend Integration: AWS Services
 
-Patterns for integrating with AWS services from the frontend (S3, Bedrock, Cognito).
+Reference this file (`#frontend-integration-aws`) when the frontend calls AWS services directly (e.g. S3 uploads via Cognito Identity Pool credentials). The services named here are examples of the pattern; verify current SDK packages and the right integration approach for the service you actually use.
 
 ## AWS Service Integration
 

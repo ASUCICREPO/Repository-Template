@@ -36,18 +36,19 @@ Architecture sections in design.md must use this structure:
 - Layout direction: top-to-bottom (users at top, storage at bottom)
 - Page size: landscape 1100x850 for readability
 
-### Lambda Consolidation Principle
+### Lambda Function Boundaries
 
-**CRITICAL**: Consolidate Lambda functions to minimize operational complexity and cost:
+Decompose Lambda functions by **separation of concerns** and **least privilege**, not by a fixed count. A function should do one well-defined job with the narrowest IAM role that job needs.
 
-- Aim for 2-3 Lambda functions maximum for typical projects
-- Combine related operations into single functions with routing logic
-- Only separate Lambdas when there are clear reasons:
-  - Different execution requirements (memory, timeout, runtime)
-  - Different IAM permissions (security isolation)
-  - Different scaling patterns
-  - Different deployment lifecycles
-- Document the decision as an ADR if exceeding 3 functions
+Keep operations in the same function when they share a responsibility, data access, and permission set. Split them into separate functions when they differ in:
+
+- Responsibility or bounded context
+- IAM permissions (keep roles narrowly scoped — avoid one broad role shared across unrelated work)
+- Execution requirements (memory, timeout, runtime, architecture)
+- Scaling or concurrency patterns
+- Deployment or release lifecycle
+
+Favor the smallest number of functions that keeps these boundaries clean — consolidate related operations, but never widen a role or blur a responsibility just to reduce the count.
 
 ### Generating PNG from Architecture
 

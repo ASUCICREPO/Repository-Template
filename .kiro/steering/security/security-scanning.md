@@ -23,8 +23,8 @@ NagSuppressions.addResourceSuppressions(resource, [{
 Multi-scanner: SAST (Bandit, Semgrep), Secrets (detect-secrets), IaC (Checkov, cfn-nag), SCA (npm-audit, Grype), SBOM (Syft).
 
 ```bash
-# Install
-alias ash="uvx git+https://github.com/awslabs/automated-security-helper.git@v3.1.12"
+# Install (pin to a current release — check the repo for the latest tag before use)
+alias ash="uvx git+https://github.com/awslabs/automated-security-helper.git@<latest-version>"
 
 # Usage
 ash --mode local                          # Fast scan

@@ -23,7 +23,7 @@ Parse the user's message for scope:
 - Look for: Lines with `[Error]` or `[Warning]` containing rule IDs (e.g., AwsSolutions-IAM4)
 
 **B. ASH (Comprehensive code, secrets, dependencies, IaC scanning)**
-- Command: `uvx git+https://github.com/awslabs/automated-security-helper.git@v3.1.12 [options]`
+- Command: `uvx git+https://github.com/awslabs/automated-security-helper.git@<latest-version> [options]` (check the repo for the current release tag before running)
 - Modes: `--mode local` (fast), `--mode container` (comprehensive), `--mode precommit` (fastest)
 
 ### 3. RUN SELECTED TOOLS

@@ -9,8 +9,9 @@ Core Next.js configuration, project structure, and TypeScript setup for CIC fron
 
 ## Technology Stack
 
-**Next.js with App Router (Required)**
-- Use latest stable version of Next.js (supported by Amplify: 12-15)
+**Next.js with App Router (default)**
+- Default framework for CIC frontends; deviate only with a documented ADR.
+- Use the latest stable version of Next.js. Verify current version support for the chosen host before pinning (hosting constraints change over time — check via `aws-knowledge-mcp-server`).
 - React with TypeScript strict mode
 - Server-Side Rendering (SSR) and Static Site Generation (SSG)
 - Built-in image optimization and code splitting
@@ -74,7 +75,7 @@ if (!config.apiUrl) throw new Error('NEXT_PUBLIC_API_URL required');
 
 ### Session Management
 
-Generate unique session IDs (minimum 33 characters for AWS AgentCore):
+When the backend needs a client session identifier, generate a unique ID and store it (sessionStorage for per-tab, localStorage for persistent). Check the backend service's own session-ID constraints (some managed services require a minimum length or format) before fixing the shape:
 ```typescript
 const sessionId = `session_${Date.now()}_${randomString()}`;
 sessionStorage.setItem('session_id', sessionId);
@@ -87,7 +88,7 @@ sessionStorage.setItem('session_id', sessionId);
 - Test: `cd frontend && npm test`
 - Lint: `cd frontend && npm run lint`
 
-**AWS Amplify**: Automatic CI/CD from GitHub, environment variables via CDK, Next.js SSR support with WEB_COMPUTE platform.
+**Hosting (default: CloudFront + S3)**: Build to static assets and serve from a private S3 bucket behind CloudFront (see `#backend-standards` → Frontend Hosting). If the project needs SSR, treat a server-capable host as a documented exception. Pass environment variables in via the build/deploy pipeline.
 
 ## Security & Accessibility
 

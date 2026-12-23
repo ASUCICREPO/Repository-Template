@@ -1,11 +1,10 @@
 ---
-inclusion: fileMatch
-fileMatchPattern: "frontend/**/*"
+inclusion: manual
 ---
 
 # Backend Integration: API & Streaming
 
-Standard patterns for API communication and real-time streaming with AWS backend services.
+Reference this file (`#frontend-integration-api`) for projects that stream responses to the UI (chat, token-by-token generation, live updates). It captures general SSE/streaming patterns — adapt the event names and payload shape to the actual backend contract rather than treating these as fixed.
 
 ## API Architecture
 

@@ -21,7 +21,7 @@ Guidance for API Gateway (REST API V1 and HTTP API V2) in CDK projects.
 
 ## CORS Configuration
 
-Use specific origins (Amplify URL + localhost:3000), never wildcard `*`. Lambda responses MUST include CORS headers even with API Gateway CORS config.
+Use specific origins (the deployed frontend origin — CloudFront distribution domain by default — plus localhost:3000), never wildcard `*`. Lambda responses MUST include CORS headers even with API Gateway CORS config.
 
 ## Authentication
 
